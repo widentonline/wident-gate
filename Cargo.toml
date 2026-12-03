@@ -1,0 +1,54 @@
+[package]
+name = "wident-gate"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "A reverse proxy and rate limiter: TLS termination, per-route token buckets, active upstream health checks and JSON access logs."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/widentonline/wident-gate"
+readme = "README.md"
+keywords = ["proxy", "reverse-proxy", "rate-limit", "tls", "hyper"]
+categories = ["network-programming", "web-programming::http-server"]
+exclude = ["docs/"]
+
+[lib]
+name = "wident_gate"
+path = "src/lib.rs"
+
+[[bin]]
+name = "wident-gate"
+path = "src/main.rs"
+
+[dependencies]
+arc-swap = "1.9.5"
+bytes = "1.12.2"
+clap = { version = "4.6.10", features = ["derive"] }
+http-body-util = "0.1.5"
+hyper = { version = "1.13.0", features = ["server", "client", "http1", "http2"] }
+hyper-rustls = { version = "0.27.10", default-features = false, features = ["http1", "http2", "ring", "webpki-roots"] }
+hyper-util = { version = "0.1.21", features = ["tokio", "server", "client", "client-legacy", "http1", "http2", "server-auto", "server-graceful"] }
+rustls = { version = "0.23.47", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-pemfile = "2.2.0"
+rustls-pki-types = "1.16.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.10.9"
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "net", "time", "macros", "signal", "io-util", "sync"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["ring", "tls12"] }
+toml = "1.2.3"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }
+webpki-roots = "1.0.12"
+x509-parser = "0.18.1"
+
+[dev-dependencies]
+rcgen = "0.14.7"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "http2", "json"] }
+tokio = { version = "1.54.1", features = ["full"] }
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+panic = "abort"
+strip = true
